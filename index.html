@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ibeto Love</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: hsl(209, 40%, 96%);
+      --fg: hsl(222, 47%, 11%);
+      --primary: hsl(200, 98%, 39%);
+      --primary-fg: hsl(204, 100%, 97%);
+      --muted: hsl(215, 20%, 65%);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .glow {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .glow-1 {
+      position: absolute; left: 50%; top: 33%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: hsla(200, 98%, 39%, 0.08);
+      filter: blur(120px);
+    }
+    .glow-2 {
+      position: absolute; right: 25%; bottom: 25%;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: hsla(200, 98%, 39%, 0.05);
+      filter: blur(100px);
+    }
+
+    .content {
+      position: relative; z-index: 10; text-align: center; padding: 1.5rem;
+    }
+
+    .subtitle {
+      font-size: 0.875rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.3em;
+      color: var(--muted); margin-bottom: 1rem;
+    }
+
+    h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.04em; 
+  line-height: 0.9;
+  margin-bottom: 2rem;
+  text-wrap: balance; 
+    }
+    h1 span { color: var(--primary); }
+
+    .tagline {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted); max-width: 32rem;
+      margin: 0 auto 2.5rem;
+    }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05); 
+  backdrop-filter: blur(10px); 
+  -webkit-backdrop-filter: blur(10px); 
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 100px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--primary); 
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+    }
+    .btn svg { transition: transform 0.2s; }
+    .btn:hover svg { transform: translateX(4px); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .subtitle  { animation: fadeUp 0.6s ease both; }
+    h1         { animation: fadeUp 0.7s ease 0.15s both; }
+    .tagline   { animation: fadeUp 0.6s ease 0.35s both; }
+    .btn-wrap  { animation: fadeUp 0.6s ease 0.5s both; }
+  </style>
+</head>
+<body>
+  <div class="glow">
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+  </div>
+
+  <div class="content">
+    <p class="subtitle">Innovator · Builder · Visionary</p>
+    <h1>Ibeto <span>Love</span></h1>
+    <p class="tagline">Building the Future, One Project at a Time</p>
+    <div class="btn-wrap">
+      <button class="btn">
+        View My Projects
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</body>
+</html>
